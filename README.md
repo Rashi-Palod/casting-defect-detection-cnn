@@ -45,3 +45,21 @@ Threshold tuning (main model, test set):
 | 0.7 | 0.66 | 0.78 |
 | 0.8 | 0.69 | 0.80 |
 
+ROC comparison (roc_comparison.png)
+Confusion matrix (confusion_matrix.png)
+
+**Key findings**
+Validation vs test gap: validation accuracy is about 95%, but test accuracy is 75%. Across four runs of this notebook, validation accuracy stayed at roughly 94-97% while test accuracy ranged from 75% to 83%. This suggests the test images were captured under different conditions from the training images, and that test performance is unstable.
+Missed defects: at the default 0.5 threshold, about 39% of defective castings are classified as OK. Every part flagged as defective really was defective (precision 1.00), so the model errs toward approving parts. Raising the threshold to 0.8 recovers some defects (recall 0.69) at the cost of more false alarms.
+Threshold chosen on test data: the thresholds were compared using the test set, so the improved numbers are optimistic. A cleaner approach is to tune the threshold on validation data.
+Augmentation and dropout: in this run the baseline matched or beat the main model on validation accuracy and AUC, so augmentation and dropout gave no measurable benefit on this dataset. The baseline's perfect AUC on a small test set should not be over-trusted.
+
+**Tech stack**
+Python, TensorFlow, Keras, scikit-learn, NumPy, Matplotlib, Seaborn, PIL, Google Colab (GPU)
+
+**Files**
+`casting_defect.ipynb`: full notebook with outputs
+`roc_comparison.png`: ROC comparison chart 
+`confusion_matrix.png`: Confusion matrix
+`model_summary.png`: Model Summary
+`training_curves.png`: Training Curves
